@@ -52,23 +52,23 @@ All paths are set in the **Parameters** block at the top of each script. Change 
 
 ## 3. Running the workflow
 
-The scripts are in the `analysis/` folder of the repository. Open ArcGIS Pro, open the project, create a Notebook (Insert → New Notebook), and run each script in its own cell **in this order**:
+The scripts are in the `analysis/` folder of the repository. The full English source of every script, in run order, is on the wiki: **[Analysis Scripts](Analysis-Scripts)** (click a script name in the table below to open its page). Open ArcGIS Pro, open the project, create a Notebook (Insert → New Notebook), and run each script in its own cell **in this order**:
 
 | Step | Script | Output |
 | --- | --- | --- |
-| 1 | `step1_terrain.py` | DEM mosaic/clip, hillshade, slope, flow accumulation, smoothed DEM; **rebuilds `trail_segments`** with grade, alignment, tread flow length, LS_trail |
-| 2 | `step2_wetness_ndvi.py` | TWI, low points, NAIP NDVI fields |
-| 2b (optional) | `step2b_ndvi_check.py` | Correlation report only |
-| 3 | `step3_index.py` | K, floodplain, C, E_IDX, W_IDX, RISK_IDX, sensitivity analysis, P_TOP20; `trail_segments_risk.csv` |
-| 3b (optional) | `step3b_c_sensitivity.py` | Land-cover fractions per segment; C-value scenarios |
-| 4 | `step4_bivariate.py` | PROC_TYPE, STABLE_HIGH, PRIORITY; `trail_priority_list.csv`, `trail_summary_by_type.csv` |
-| 5 | `step5_map.py` | Map + layout of process types |
-| 6 | `step6_risk_max.py` | E_PCT, W_PCT, **RISK_MAX** (the score used on the web map) |
-| 7 (optional) | `step7_c_effect.py` | Effect of C on the erosion ranking |
-| 9 (optional) | `step9_prune_scenario.py` | Trail-closure scenario (mark segments with `PRUNE = 1`) |
-| — | `make_figures.py` | All report / presentation maps as PNG |
+| 1 | [`step1_terrain.py`](Script-Step-1-Terrain) | DEM mosaic/clip, hillshade, slope, flow accumulation, smoothed DEM; **rebuilds `trail_segments`** with grade, alignment, tread flow length, LS_trail |
+| 2 | [`step2_wetness_ndvi.py`](Script-Step-2-Wetness-and-NDVI) | TWI, low points, NAIP NDVI fields |
+| 2b (optional) | [`step2b_ndvi_check.py`](Script-Step-2b-NDVI-Check) | Correlation report only |
+| 3 | [`step3_index.py`](Script-Step-3-Index) | K, floodplain, C, E_IDX, W_IDX, RISK_IDX, sensitivity analysis, P_TOP20; `trail_segments_risk.csv` |
+| 3b (optional) | [`step3b_c_sensitivity.py`](Script-Step-3b-C-Sensitivity) | Land-cover fractions per segment; C-value scenarios |
+| 4 | [`step4_bivariate.py`](Script-Step-4-Bivariate) | PROC_TYPE, STABLE_HIGH, PRIORITY; `trail_priority_list.csv`, `trail_summary_by_type.csv` |
+| 5 | [`step5_map.py`](Script-Step-5-Map) | Map + layout of process types |
+| 6 | [`step6_risk_max.py`](Script-Step-6-RISK_MAX) | E_PCT, W_PCT, **RISK_MAX** (the score used on the web map) |
+| 7 (optional) | [`step7_c_effect.py`](Script-Step-7-C-Effect) | Effect of C on the erosion ranking |
+| 9 (optional) | [`step9_prune_scenario.py`](Script-Step-9-Prune-Scenario) | Trail-closure scenario (mark segments with `PRUNE = 1`) |
+| — | [`make_figures.py`](Script-Make-Figures) | All report / presentation maps as PNG |
 
-Step 8 (`step8_rf24_validation.py`) compares 2018 and 2024 land cover. It is **not used**: the 2024 classification showed a systematic bias, so its results are not reliable.
+Step 8 (an RF 2024 land-cover validation) was dropped: the 2024 classification showed a systematic bias, so its results are not reliable and the script is not published. The numbering jumps from 7 to 9 for that reason.
 
 **Rules**
 
