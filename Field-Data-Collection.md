@@ -63,7 +63,7 @@ Two datasets come from the field: the **trail network** (lines) and **survey poi
 
 ## 4. Derived layer: 911 emergency markers
 
-The 911 Emergency Trail Markers are a subset of `signsFinal`. `map_911_markers.py` selects them with `Name LIKE '%911%'`, saves them as `markers_911`, and produces a map of the markers and the preserve boundary. Rerun it after any survey update.
+The 911 Emergency Trail Markers are a subset of `signsFinal`. [`map_911_markers.py`](Script-911-Marker-Map) (full source on the wiki) selects them with `Name LIKE '%911%'`, saves them as `markers_911`, and produces a map of the markers and the preserve boundary. Rerun it after any survey update.
 
 ## To confirm before handing over
 
